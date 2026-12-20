@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b221e">
+  <meta name="description" content="Север. Проектирование и строительство загородных домов и жилых комплексов в Санкт-Петербурге и Ленинградской области.">
+  <title>Север — Строительство частных и многоквартирных домов</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/manrope-ru.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/neva.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script defer src="content.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 41 38"><path fill="currentColor" stroke="none" d="M1 36V13L15 5v31h-5V14l-4 2.3V36zM18 36V2l14 8v26h-5V13l-4-2.3V36zM35 36V12l5 3v21z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4m-4 12h4v-4M8 20H4v-4"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M4.5 9v12h15V9M10 21v-7h4v7"/></symbol>
+    <symbol id="complex" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4l10-2v19M14 9l6 1.5V21M7.5 7h3m-3 4h3m-3 4h3m6.5-1h.1m-.1 3h.1"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  </svg>
+  <a class="skip" href="#projects">К проектам</a>
+  <header class="top" id="header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" aria-label="Север, главная"><svg><use href="#mark"/></svg>СЕВЕР</a>
+      <nav class="links" aria-label="Основное меню" id="nav">
+        <a href="#projects">Проекты</a>
+        <a href="#about">О компании</a>
+        <a href="#stages">Этапы работы</a>
+        <a href="#questions" aria-haspopup="dialog">Вопросы</a>
+        <button class="pill only-mobile" data-calc>Рассчитать стоимость</button>
+      </nav>
+      <button class="pill top-cta" data-calc>Рассчитать стоимость</button>
+      <button class="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" id="home" aria-label="Избранные проекты" aria-roledescription="Карусель">
+      <div class="hero">
+        <div class="visual" aria-hidden="true">
+          <div class="frame current"><img src="assets/neva.webp" alt="" fetchpriority="high" style="--at:58%"></div>
+          <div class="frame"><img src="assets/ladoga.webp" alt="" style="--at:63%"></div>
+          <div class="frame"><img src="assets/line.webp" alt="" style="--at:61%"></div>
+        </div>
+        <div class="hero-shade"></div>
+        <div class="wrap hero-inner">
+          <div class="lead">
+            <p class="location"><svg class="ico"><use href="#pin"/></svg>Санкт-Петербург и Ленобласть</p>
+            <h1><span><span>Строим дома</span></span><span><span>для жизни</span></span></h1>
+            <a class="pill main-cta" href="#projects">Смотреть проекты <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+          <button class="hotspot" id="spot" aria-haspopup="dialog">
+            <span class="beacon"></span>
+            <span class="spot-text"><span id="spot-name">ЖК «Нева»</span><svg class="ico"><use href="#diagonal"/></svg></span>
+          </button>
+          <div class="hero-bottom">
+            <div class="controls">
+              <button class="round prev" data-dir="-1" aria-label="Предыдущий проект"><svg class="ico"><use href="#arrow"/></svg></button>
+              <button class="round" data-dir="1" aria-label="Следующий проект"><svg class="ico"><use href="#arrow"/></svg></button>
+              <div class="counter" aria-hidden="true"><span id="count">01</span><i><b></b></i><span>03</span></div>
+            </div>
+            <a href="#projects" class="scroll-hint" aria-label="Листайте вниз"><i></i></a>
+            <div class="thumbs" role="group" aria-label="Выбрать обложку">
+              <button aria-pressed="true" aria-label="ЖК «Нева»"><img src="assets/neva-tn.webp" alt=""></button>
+              <button aria-pressed="false" aria-label="Дом «Ладога»"><img src="assets/ladoga-tn.webp" alt=""></button>
+              <button aria-pressed="false" aria-label="ЖК «Линия»"><img src="assets/line-tn.webp" alt=""></button>
+            </div>
+          </div>
+        </div>
+        <div class="sky-scene" aria-hidden="true">
+          <img src="assets/sky.webp" alt="" decoding="async">
+          <div class="sky-type"><strong>СЕВЕР</strong><div class="facade-window"><img class="facade-photo" src="assets/neva.webp" alt="" decoding="async"></div><span>строим дома для жизни</span></div>
+        </div>
+        <div class="cloud-bank" aria-hidden="true"><img src="assets/clouds.webp" alt="" decoding="async"></div>
+        <div class="whiteout" aria-hidden="true"></div>
+        <div id="announce" class="sr" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <section class="wrap space" id="projects" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Проекты<sup id="total" aria-live="polite">6</sup></h2>
+        <div class="catalog-tools">
+          <div class="tabs" role="group" aria-label="Фильтр проектов">
+            <button data-filter="all" aria-pressed="true">Все</button>
+            <button data-filter="city" aria-pressed="false">Жилые комплексы</button>
+            <button data-filter="villa" aria-pressed="false">Частные дома</button>
+          </div>
+          <div class="views" role="group" aria-label="Вид каталога">
+            <button data-view="images" aria-pressed="true" aria-label="Фотографии" title="Фотографии">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg>
+            </button>
+            <button data-view="list" aria-pressed="false" aria-label="Список" title="Список">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery" id="catalog" data-view="images"></div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid reveal">
+        <h2 id="about-title">О компании</h2>
+        <div class="about-copy">
+          <p>«Север» проектирует и&nbsp;строит жилые кварталы в&nbsp;Петербурге и&nbsp;частные дома в&nbsp;Ленобласти.</p>
+          <p>Сначала выходим на участок. Для дома у Ладоги ищем просвет между соснами, чтобы сохранить деревья и открыть вид на озеро. В городе смотрим, как люди идут к набережной и где можно устроить тихий двор.</p>
+        </div>
+      </div>
+      <picture class="studio">
+        <source media="(max-width:700px)" srcset="assets/atelier-sm.webp">
+        <img alt="Деревянный архитектурный макет жилого квартала на столе с чертежами" src="assets/atelier.webp" loading="lazy">
+      </picture>
+    </section>
+    <section class="stages" id="stages">
+      <div class="stage-pin">
+        <div class="wrap stage-content">
+          <div class="stage-copy">
+            <h2>Этапы работы</h2>
+            <div id="stage-list">
+              <article class="step chosen">
+                <h3><button data-step="0" aria-expanded="true">Изучение участка</button></h3>
+                <div><p>Проверяем рельеф, грунт и точки подключения к сетям. Намечаем расположение зданий и подъездов.</p></div>
+              </article>
+              <article class="step">
+                <h3><button data-step="1" aria-expanded="false">Проект и смета</button></h3>
+                <div><p>Согласуем планировки, фасады и материалы. Готовим чертежи и разбиваем бюджет по этапам.</p></div>
+              </article>
+              <article class="step">
+                <h3><button data-step="2" aria-expanded="false">Строительство</button></h3>
+                <div><p>Устраиваем фундамент, возводим стены и перекрытия. Закрываем контур и монтируем инженерные сети.</p></div>
+              </article>
+              <article class="step">
+                <h3><button data-step="3" aria-expanded="false">Передача ключей</button></h3>
+                <div><p>Проверяем работу систем, проводим совместный осмотр и передаём ключи с документацией на дом.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="rise" aria-hidden="true"><div class="elevation"><img class="draft" src="assets/drawing.svg" alt="" loading="lazy"><img class="finished" src="assets/tower.webp" alt="" loading="lazy"></div></div>
+        </div>
+        <div class="stage-track"></div>
+      </div>
+    </section>
+
+
+    <section class="examples" id="examples" aria-labelledby="examples-title">
+      <div class="wrap album">
+        <div class="album-head">
+          <h2 id="examples-title">Фотоархив</h2>
+          <div class="album-count"><span id="current-image">01</span> / 06</div>
+        </div>
+        <div class="ribbon" id="ribbon" aria-label="Фотографии зданий" tabindex="0"></div>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <h3 id="image-title"></h3>
+          <p id="image-note"></p>
+          <div id="image-credit"></div>
+        </div>
+        <div class="album-controls">
+          <button class="prev" data-gallery="-1" aria-label="Предыдущий снимок"><svg class="ico"><use href="#arrow"/></svg></button>
+          <div class="film" role="group" aria-label="Выбрать снимок"></div>
+          <button data-gallery="1" aria-label="Следующий снимок"><svg class="ico"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap directory">
+      <button class="quote-link" data-calc aria-haspopup="dialog">Рассчитать<br> стоимость <svg class="ico"><use href="#diagonal"/></svg></button>
+      <nav aria-label="Каталог проектов">
+        <h2>Проекты</h2>
+        <a href="#projects" data-go="city">Жилые комплексы</a>
+        <a href="#projects" data-go="villa">Частные дома</a>
+        <a href="#projects" data-go="all">Все проекты</a>
+      </nav>
+      <nav aria-label="Информация о компании">
+        <h2>Компания</h2>
+        <a href="#about">О нас</a>
+        <a href="#stages">Этапы работы</a>
+        <a href="#examples">Фотоархив</a>
+      </nav>
+      <nav aria-label="Справочная информация">
+        <h2>Заказчикам</h2>
+        <a href="#questions" aria-haspopup="dialog">Вопросы и ответы</a>
+        <button data-brief aria-haspopup="dialog">К первой встрече</button>
+        <button data-credits aria-haspopup="dialog">О сайте и снимках</button>
+      </nav>
+    </div>
+    <div class="city-view">
+      <div class="city-scene">
+        <img src="assets/petersburg.webp" width="2400" height="1800" fetchpriority="low" decoding="async" alt="Вечерний Петербург со стороны Невы. Купол Исаакиевского собора над крышами набережной.">
+        <svg viewBox="0 0 860 645" aria-hidden="true" class="sky-sign">
+          <defs>
+            <clipPath id="skyline"><path d="M0 0H860V344H800V338H791V325H787V317H783L783 308H786Q794 296 777 283L774 277V274H775V273H774V265H776V264H774V260H773V254H775V253H773V250H772V253H770V254H772V260H771V264H769V265H771V273H770V274H771V277L768 282Q752 294 760 307H762V318H758V326H753V338H475V333H290V318L285 315V301L283 296L281 304L279 296L277 302L274 296V286L271 284V280L273 277H271Q264 235 235 227L234 219H232V200H233V198H232Q232 185 223 181V177H224V174H223V168H225V166H223V162H221V166H219V168H221V174H220V177H221V181Q211 186 212 198H211V200H212V219H210L209 227Q180 236 174 276H172V280L174 282V287H171V300L168 295L167 302L164 296L162 300V315L155 319V332H0Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#skyline)">
+            <g class="word-shift"><g transform="translate(43 50) scale(.13555)"><g fill="#f8f8f5" transform="translate(0 1472) scale(1 -1)"><path transform="translate(-58 0)" d="M758 -30Q542 -30 385.5 64Q229 158 144.5 327Q60 496 60 720Q60 944 144.5 1113Q229 1282 385.5 1376Q542 1470 758 1470Q1006 1470 1174.5 1347Q1343 1224 1412 1014L1138 938Q1098 1069 1003 1141.5Q908 1214 758 1214Q621 1214 529.5 1153Q438 1092 392 981Q346 870 346 720Q346 570 392 459Q438 348 529.5 287Q621 226 758 226Q908 226 1003 299Q1098 372 1138 502L1412 426Q1343 216 1174.5 93Q1006 -30 758 -30Z"/><path transform="translate(1284 0)" d="M140 0L140 1440L1080 1440L1080 1186L412 1186L412 878L960 878L960 624L412 624L412 254L1080 254L1080 0Z"/><path transform="translate(2314 0)" d="M140 0L140 1440L716 1440Q870 1440 965 1378.5Q1060 1317 1104 1224Q1148 1131 1148 1036Q1148 915 1093.5 835Q1039 755 944 728L944 778Q1079 750 1146.5 653Q1214 556 1214 436Q1214 307 1166.5 209Q1119 111 1022 55.5Q925 0 778 0ZM416 256L750 256Q805 256 848 279.5Q891 303 915.5 345.5Q940 388 940 446Q940 497 919 537Q898 577 855.5 600.5Q813 624 750 624L416 624ZM416 878L712 878Q758 878 794 894Q830 910 851 943.5Q872 977 872 1030Q872 1096 831 1141Q790 1186 712 1186L416 1186Z"/><path transform="translate(3438 0)" d="M140 0L140 1440L1080 1440L1080 1186L412 1186L412 878L960 878L960 624L412 624L412 254L1080 254L1080 0Z"/><path transform="translate(4468 0)" d="M140 0L140 1440L748 1440Q769 1440 804.5 1438.5Q840 1437 868 1432Q997 1412 1079.5 1347Q1162 1282 1201 1183.5Q1240 1085 1240 964Q1240 843 1200.5 744.5Q1161 646 1078.5 581Q996 516 868 496Q840 492 804 490Q768 488 748 488L412 488L412 0ZM412 742L736 742Q757 742 782 744Q807 746 828 752Q883 767 913 802.5Q943 838 954.5 881.5Q966 925 966 964Q966 1003 954.5 1046.5Q943 1090 913 1125.5Q883 1161 828 1176Q807 1182 782 1184Q757 1186 736 1186L412 1186Z"/></g></g></g>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap imprint">
+        <span>© Север, 2026</span>
+        <span>Санкт-Петербург</span>
+        <a href="#home" class="back-top">Наверх <svg class="ico"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="questions" class="reading" aria-labelledby="questions-title">
+    <button class="round close" aria-label="Закрыть вопросы" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <h2 id="questions-title">Вопросы и ответы</h2>
+    <div class="answers">
+        <details><summary>Чем отличается расчёт для дома и для ЖК?</summary><p>Для коттеджа берём площадь одного дома. Для жилого комплекса суммируем площади всех корпусов, включая холлы и коридоры. Подземную парковку и благоустройство двора считаем отдельно.</p></details>
+        <details><summary>Можно ли изменить готовый проект?</summary><p>Да. На этапе эскиза можно поменять планировку, перенести вход или выбрать другие материалы фасада. Изменения в несущих конструкциях требуют повторного расчёта.</p></details>
+        <details><summary>Что входит в стоимость строительства?</summary><p>Базовый расчёт учитывает фундамент, несущие конструкции, кровлю, фасад и окна. В варианте под ключ добавляем инженерные системы и чистовую отделку. Земля, внешние сети, мебель и ландшафтные работы в расчёт не входят.</p></details>
+        <details><summary>Что подготовить к первой встрече?</summary><p>Пригодятся адрес или кадастровый номер участка, желаемая площадь, ориентир по бюджету и несколько фотографий домов, которые вам нравятся. Если есть геология участка или чертежи, возьмите их с собой.</p></details>
+      </div>
+    <button class="pill dark" data-calc>Рассчитать стоимость <svg class="ico"><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="brief" class="reading" aria-labelledby="brief-title">
+    <button class="round close" aria-label="Закрыть список" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <h2 id="brief-title">К первой встрече</h2>
+    <p>Отметьте, что уже есть под рукой. Остальное можно уточнить вместе с архитектором.</p>
+    <div class="checklist">
+      <label><input type="checkbox">Адрес или кадастровый номер участка</label>
+      <label><input type="checkbox">План участка и фотографии с места</label>
+      <label><input type="checkbox">Площадь, этажность и состав помещений</label>
+      <label><input type="checkbox">Примеры домов, которые вам нравятся</label>
+      <label><input type="checkbox">Бюджет и желаемая дата переезда</label>
+    </div>
+    <button class="pill dark" id="save-brief">Сохранить список <svg class="ico"><use href="#download"/></svg></button>
+  </dialog>
+  <dialog id="credits" class="reading" aria-labelledby="credits-title">
+    <button class="round close" aria-label="Закрыть информацию" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <h2 id="credits-title">О сайте и снимках</h2>
+    <p>«Север» — демонстрационный сайт строительной компании. Названия проектов, их характеристики и ставки в калькуляторе условны. Изображения в каталоге и макет квартала созданы с помощью ИИ.</p>
+    <p>В фотоархиве собраны работы других архитекторов. Снимки опубликованы на Unsplash. Ссылки ниже ведут к оригиналам.</p>
+    <div id="sources"><a href="https://unsplash.com/photos/a-city-next-to-a-body-of-water-_8UB11j1_2c" target="_blank" rel="noopener noreferrer">Панорама Петербурга — Alekhin Sasha ↗</a></div>
+  </dialog>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button class="round close" aria-label="Закрыть" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <div class="detail-body"></div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Просмотр фотографии">
+    <button class="round close" aria-label="Закрыть фотографию" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <figure><img id="photo-img" alt=""><figcaption id="photo-credit"></figcaption></figure>
+    <div class="controls">
+      <button class="round prev" data-photo="-1" aria-label="Предыдущее фото"><svg class="ico"><use href="#arrow"/></svg></button>
+      <button class="round" data-photo="1" aria-label="Следующее фото"><svg class="ico"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="calculator" aria-labelledby="calc-title">
+    <button class="round close" aria-label="Закрыть расчёт" data-close><svg class="ico"><use href="#close"/></svg></button>
+    <div class="calc-body">
+      <h2 id="calc-title">Расчёт стоимости</h2>
+      <form id="estimate-form">
+        <div class="field">
+          <label for="type" id="type-label">Тип дома</label>
+          <button type="button" id="type" value="villa" role="combobox" aria-labelledby="type-label"
+                  aria-haspopup="listbox" aria-expanded="false" aria-controls="type-list">
+            <svg class="ico" aria-hidden="true"><use href="#house"/></svg>
+            <span>Частный дом</span>
+            <svg class="ico caret" aria-hidden="true"><use href="#chevron"/></svg>
+          </button>
+          <div id="type-list" role="listbox" aria-labelledby="type-label" hidden>
+            <div id="type-villa" role="option" aria-selected="true" data-value="villa"><svg class="ico" aria-hidden="true"><use href="#house"/></svg>Частный дом</div>
+            <div id="type-city" role="option" aria-selected="false" data-value="city"><svg class="ico" aria-hidden="true"><use href="#complex"/></svg>Жилой комплекс</div>
+          </div>
+        </div>
+        <div class="area">
+          <div><label for="meters">Общая площадь</label>
+          <div class="meter-input"><input inputmode="numeric" id="meters" type="number" required min="50" max="800" value="186"><span>м²</span></div></div>
+          <input type="range" id="range" aria-label="Площадь в квадратных метрах" min="50" max="800" value="186">
+          <div class="endpoints"><span></span><span></span></div>
+        </div>
+        <fieldset><legend>Комплектация</legend><div class="options">
+          <label><input type="radio" name="finish" value="base"><span>Тёплый контур</span></label>
+          <label><input type="radio" name="finish" value="ready" checked><span>Под ключ</span></label>
+        </div></fieldset>
+        <p id="spec"></p>
+        <div class="result"><p>Предварительная стоимость</p><output id="sum" for="type meters range"></output><small>Демонстрационный расчёт без стоимости участка и внешних сетей.</small></div>
+        <button type="submit" class="pill dark">Сохранить расчёт <svg class="ico"><use href="#download"/></svg></button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
