@@ -10,9 +10,9 @@
   <link rel="preload" href="assets/manrope-ru.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/neva.webp" as="image">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="responsive.css?v=2">
   <script defer src="content.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -47,8 +47,8 @@
       <div class="hero">
         <div class="visual" aria-hidden="true">
           <div class="frame current"><img src="assets/neva.webp" alt="" fetchpriority="high" style="--at:58%"></div>
-          <div class="frame"><img src="assets/ladoga.webp" alt="" style="--at:63%"></div>
-          <div class="frame"><img src="assets/line.webp" alt="" style="--at:61%"></div>
+          <div class="frame"><img src="assets/ladoga.webp" alt="" style="--at:63%" decoding="async" fetchpriority="low"></div>
+          <div class="frame"><img src="assets/line.webp" alt="" style="--at:61%" decoding="async" fetchpriority="low"></div>
         </div>
         <div class="hero-shade"></div>
         <div class="wrap hero-inner">

@@ -101,7 +101,7 @@ function renderCatalog(type){
     card.setAttribute('aria-haspopup','dialog');
     const floors=noun(p.floors,['этаж','этажа','этажей']);
     const units=noun(p.units,p.type==='city'?['квартира','квартиры','квартир']:['спальня','спальни','спален']);
-    card.innerHTML='<span class="card-img"><img src="assets/'+p.id+'-sm.webp" loading="lazy" alt="'+p.alt+'"></span>'+
+    card.innerHTML='<span class="card-img"><img src="assets/'+p.id+'-sm.webp" loading="lazy" decoding="async" alt="'+p.alt+'"></span>'+
       '<span class="card-text">'+p.name+icon('diagonal')+'</span>'+
       '<span class="card-meta"><span>'+fmt(p.area)+' м²</span><span>'+p.floors+' '+floors+'</span><span>'+p.units+' '+units+'</span></span>';
     card.onclick=()=>showDetail(p);
@@ -400,33 +400,49 @@ function curve(x,from,to){
   const t=clamp((x-from)/(to-from));
   return t*t*(3-2*t);
 }
-const translate=(y,scale=1)=>'translate3d(0,'+y.toFixed(2)+'px,0) scale('+scale.toFixed(4)+')';
-let lastProgress=-1, prevHeight=0, homeDistance=0;
-function drawIntro(y,h,end){
-  const p=motionOK() && end>0?clamp(y/end):0;
-  if(lastProgress===p && prevHeight===h)return;
-  lastProgress=p;prevHeight=h;
-  intro.classList.toggle('done',p>=.995);
-  veil.style.opacity=curve(p,.862,.993).toFixed(3);
-  const ui=curve(p,.008,.205);
-  const reveal=curve(p,.048,.405);
-  const rise=curve(p,.606,.997);
-  const cloudY=1.02-.36*curve(p,.15,.65)-.965*rise;
-  const hidden=p>=.22;
-  hero.classList.toggle('in-flight',p>.005 && p<.995);
-  hero.classList.toggle('intro-past',hidden);
-  coverUI.style.opacity=(1-ui).toFixed(3);
-  coverUI.style.transform=translate(-.085*h*ui);
-  coverUI.style.pointerEvents=hidden?'none':'';
-  sky.style.opacity=reveal.toFixed(3);
-  const x=clamp((p-.11)/.78);
-  // Изменяем положение изображения в пределах букв. Запас у краёв — по 9% ширины.
-  facade.style.transform='translate3d('+(6.5-13*x).toFixed(3)+'%,'+(21-42*x).toFixed(3)+'%,0)';
-  skyline.style.transform='translate3d(0,'+((.5-x)*9).toFixed(3)+'%,0) scale(1.11)';
-  letters.style.transform=translate(h*(.115-.23*clamp(p)),.84+.24*clamp(p));
-  letters.style.opacity=(1-curve(p,.746,.898)).toFixed(3);
-  clouds.style.transform=translate(h*cloudY);
-  clouds.style.opacity=curve(p,.23,.55).toFixed(3);
+const nativeScroll=!!(window.CSS && CSS.supports('animation-timeline','scroll(root block)') &&
+  CSS.supports('animation-range','0px 100px') && CSS.supports('animation-duration','auto'));
+intro.classList.toggle('native-scroll',nativeScroll);
+let homeDistance,heroHeight,viewHeight,needsMeasure=true;
+let lastProgress=-1,previousPhase=-1;
+
+// В браузерах без scroll timeline обновляем только те слои, которые сейчас движутся.
+function scrubIntro(p,h){
+  const prev=lastProgress;
+  if(p===prev)return;
+  lastProgress=p;
+  const crossed=(start,end)=>prev<0 || (Math.max(prev,p)>start && Math.min(prev,p)<end);
+  if(crossed(.008,.205)){
+    const ui=curve(p,.008,.205);
+    coverUI.style.opacity=(1-ui).toFixed(3);
+    coverUI.style.transform='translate3d(0,'+(-8.5*ui).toFixed(3)+'%,0)';
+  }
+  if(crossed(.048,.405))sky.style.opacity=curve(p,.048,.405).toFixed(3);
+  if(crossed(.11,.89)){
+    const x=clamp((p-.11)/.78);
+    facade.style.transform='translate3d('+(6.5-13*x).toFixed(3)+'%,'+(21-42*x).toFixed(3)+'%,0)';
+    skyline.style.transform='translate3d(0,'+((.5-x)*9).toFixed(3)+'%,0) scale(1.11)';
+  }
+  if(crossed(.048,.898)){
+    letters.style.transform='translate3d(0,'+(h*(.115-.23*p)).toFixed(2)+'px,0) scale('+(.84+.24*p).toFixed(4)+')';
+  }
+  if(crossed(.746,.898))letters.style.opacity=(1-curve(p,.746,.898)).toFixed(3);
+  if(crossed(.23,.55))clouds.style.opacity=curve(p,.23,.55).toFixed(3);
+  if(crossed(.15,.997)){
+    const cloudY=1.02-.36*curve(p,.15,.62)-.965*curve(p,.62,.997);
+    clouds.style.transform='translate3d(0,'+(h*cloudY).toFixed(2)+'px,0)';
+  }
+  if(crossed(.862,.993))veil.style.opacity=curve(p,.862,.993).toFixed(3);
+}
+function drawIntro(p){
+  const phase=p>=.995?3:p>=.22?2:p>.005?1:0;
+  if(phase!==previousPhase){
+    previousPhase=phase;
+    intro.classList.toggle('done',phase===3);
+    hero.classList.toggle('in-flight',phase===1 || phase===2);
+    hero.classList.toggle('intro-past',phase>=2);
+  }
+  if(!nativeScroll)scrubIntro(p,heroHeight);
 }
 $('.scroll-hint').addEventListener('click',e=>{
   if(!motionOK()||homeDistance<=0)return;
@@ -435,17 +451,30 @@ $('.scroll-hint').addEventListener('click',e=>{
 });
 function paint(){
   raf=0;
-  // Считываем размеры до изменения стилей, не перемеряем текст внутри кадра.
-  const y=Math.max(0,window.scrollY||0), h=hero.offsetHeight, view=innerHeight;
-  const end=homeDistance=Math.max(0,intro.offsetHeight-h);
-  const underHero=y>=end+h-Math.max(166,view*.2);
+  if(needsMeasure){
+    needsMeasure=false;
+    viewHeight=innerHeight;
+    heroHeight=hero.offsetHeight;
+    homeDistance=Math.max(0,intro.offsetHeight-heroHeight);
+    lastProgress=-1;
+  }
+  const y=Math.max(0,window.scrollY||0), view=viewHeight, end=homeDistance;
+  const underHero=y>=end+heroHeight-Math.max(166,view*.2);
   const below=y>end-2;
-  const sectionBounds=below?navSections.map(n=>n.el.getBoundingClientRect()):null;
-  const box=below?studio.getBoundingClientRect():null;
-  const horizon=below?cityView.getBoundingClientRect():null;
-  const bounds=below?sectionBounds[2]:null;
-  const pinHeight=bounds?stagePin.offsetHeight:0;
-  drawIntro(y,h,end);
+  const p=motionOK() && end>0?clamp(y/end):0;
+  if(!below){
+    if(previousPhase===3){
+      header.classList.remove('solid');
+      navSections.forEach(n=>n.link.classList.remove('active'));
+    }
+    drawIntro(p);
+    if(!header.classList.contains('expanded'))header.classList.toggle('away',y>Math.max(end*.04,16));
+    return;
+  }
+  const sectionBounds=navSections.map(n=>n.el.getBoundingClientRect());
+  const box=studio.getBoundingClientRect(),horizon=cityView.getBoundingClientRect();
+  const bounds=sectionBounds[2],pinHeight=stagePin.offsetHeight;
+  drawIntro(p);
   header.classList.toggle('solid',underHero);
   if(!header.classList.contains('expanded')){
     const inPanorama=horizon&&horizon.top<Math.min(150,view*.2);
@@ -455,7 +484,6 @@ function paint(){
     const b=sectionBounds&&sectionBounds[i];
     navSections[i].link.classList.toggle('active',!!b&&b.top<=view*.3&&b.bottom>=view*.3);
   }
-  if(!below)return;
   if(motionOK()&&horizon&&horizon.top<view){
     // Высота сцены ограничивает ход надписи на узких и сверхшироких экранах.
     const distance=Math.min(view*.77,horizon.height);
@@ -475,10 +503,16 @@ function paint(){
 }
 
 function tick(){if(!raf)raf=requestAnimationFrame(paint);}
+function measure(){needsMeasure=true;tick();}
 window.addEventListener('scroll',tick,{passive:true});
-window.addEventListener('resize',tick);
-window.addEventListener('pageshow',tick);
-if(reduced.addEventListener)reduced.addEventListener('change',tick);
-else reduced.addListener(tick);
-document.fonts.ready.then(tick);
+window.addEventListener('resize',measure);
+window.addEventListener('pageshow',measure);
+if(reduced.addEventListener)reduced.addEventListener('change',measure);
+else reduced.addListener(measure);
+if('ResizeObserver' in window){
+  const sizes=new ResizeObserver(measure);
+  sizes.observe(hero);
+  sizes.observe(intro);
+}
+document.fonts.ready.then(measure);
 paint();

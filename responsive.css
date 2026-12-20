@@ -215,12 +215,16 @@ small{display:block}
 }
 
 /* Первый экран. Небо и облака движутся отдельно от фотографии ЖК «Нева» в буквах. */
-.intro{height:252vh;height:252svh}
+.intro{--travel:152vh;--lift:11.5vh;height:252vh}
+@supports (height:100dvh){
+  /* Панель адреса меняет видимую высоту, но не пройденную долю анимации. */
+  .intro{--travel:152svh;--lift:11.5dvh;height:calc(var(--travel) + 100dvh)}
+}
 .hero-inner{z-index:1}
 .sky-scene,.cloud-bank{position:absolute;inset:0;pointer-events:none;user-select:none;opacity:0}
-.sky-scene{background:linear-gradient(180deg,#b3bdeb,#f5d6ce);z-index:2;overflow:hidden}
+.sky-scene{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#b3bdeb,#f5d6ce);z-index:2;overflow:hidden}
 .sky-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.sky-type{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;white-space:nowrap;transform-origin:50% 50%;color:#24313c}
+.sky-type{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;white-space:nowrap;transform-origin:50% 50%;color:#24313c}
 .sky-type strong,.sky-type span{display:block;font-weight:800;line-height:1.04;padding-inline:.06em}
 .sky-type strong{font-size:min(23.7vw,39vh);font-size:min(23.7vw,39svh);letter-spacing:-.075em;padding-right:.115em}
 .sky-type span{font-size:min(3.65vw,5.8vh);font-size:min(3.65vw,5.8svh);letter-spacing:-.042em;margin-top:.69em;padding-block:.1em}
@@ -228,27 +232,32 @@ small{display:block}
  .sky-type strong,.sky-type span{background-color:#2b3840;background-image:var(--facade);background-size:cover;background-position:center 55%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
  .sky-type span{background-position:center 68%}
 }
-.cloud-bank{height:66%;width:112%;left:-6%;right:auto;bottom:auto;z-index:3;transform:translate3d(0,160%,0)}
-.cloud-bank img{object-fit:fill}
-.cloud-bank:after{content:'';position:absolute;inset:56% 0 -95%;background:linear-gradient(180deg,rgba(248,248,245,0),var(--light) 28%,var(--light))}
-.hero.in-flight .top-cta,.hero.in-flight .spot-text,.hero.in-flight .round{-webkit-backdrop-filter:none;backdrop-filter:none}
-.hero.in-flight .beacon:after,.hero.in-flight .scroll-hint i:after{animation-play-state:paused}
-.hero.in-flight .sky-type,.hero.in-flight .cloud-bank{will-change:transform,opacity}
-.hero.in-flight .sky-scene{will-change:opacity}
-.intro-past .hero-inner{visibility:hidden}
+/* Кадрируем широкое фото до компоновки движущегося слоя. Белый край
+   перекрывает экран и в самом верхнем положении облаков (-30,5%). */
+.cloud-bank{--depth:50%;height:132%;width:100%;overflow:hidden;contain:paint;bottom:auto;z-index:3;transform:translate3d(0,78%,0)}
+.cloud-bank img{position:absolute;left:-6%;width:112%;height:var(--depth);object-fit:fill}
+.cloud-bank:after{content:'';position:absolute;inset:calc(var(--depth)*.56) 0 0;background:linear-gradient(180deg,rgba(248,248,245,0),var(--light) var(--blend,27.5%))}
+.top.away .top-cta,.hero.in-flight .spot-text,.hero.in-flight .round{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero.in-flight .beacon:after,.hero.in-flight .scroll-hint i:after,.intro.done .beacon:after,.intro.done .scroll-hint i:after{animation-play-state:paused}
+.intro-past .hero-inner{visibility:hidden;pointer-events:none}
 .top.away{pointer-events:none;visibility:hidden;transition:opacity .15s,transform .28s var(--ease),visibility 0s .28s;opacity:0}
 @media(max-aspect-ratio:1/1){
   .sky-type strong{font-size:27.5vw}
   .sky-type span{font-size:5.4vw}
   .sky-scene>img{width:128%;left:-14%;max-width:none}
-  .cloud-bank{width:172%;left:-47%;height:54%}
+  .cloud-bank{--depth:40.91%;--blend:21%}
+  .cloud-bank img{width:172%;left:-47%}
 }
 @media(max-aspect-ratio:3/5){
-  .cloud-bank{width:215%;left:-85%;height:48%}
+  .cloud-bank{--depth:36.36%;--blend:18.1%}
+  .cloud-bank img{width:215%;left:-85%}
   .sky-scene>img{width:150%;left:-25%}
 }
 @media(max-height:600px){
-  .intro{height:max(900px,252vh);height:max(900px,252svh)}
+  .intro{--travel:max(900px - 100vh,152vh);height:max(900px,252vh)}
+  @supports (height:100dvh){
+    .intro{--travel:max(900px - 100svh,152svh);height:calc(var(--travel) + 100dvh)}
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .intro{height:max(420px,100vh);height:max(420px,100svh)}
@@ -264,7 +273,6 @@ small{display:block}
 .intro.done .hero{visibility:hidden;opacity:0;pointer-events:none}
 .intro.done .hero-inner,.intro.done .frame{visibility:hidden}
 .sky-type span{background-image:linear-gradient(#28202b80,#28202b80),var(--facade)}
-.cloud-bank:after{bottom:-220%;background:linear-gradient(180deg,rgba(248,248,245,0),var(--light) 15%,var(--light))}
 @media(prefers-reduced-motion:reduce){
   .intro,.hero{height:100vh;height:100dvh;min-height:410px}
 }
@@ -290,10 +298,61 @@ small{display:block}
   @media(max-aspect-ratio:1/1){.facade-window{width:80vw}}
 }
 .sky-scene>img{transform-origin:50% 50%}
-.hero.in-flight .facade-photo,.hero.in-flight .sky-scene>img{will-change:transform}
+.intro:not(.native-scroll) .in-flight .facade-photo,.intro:not(.native-scroll) .in-flight .sky-scene>img{will-change:transform}
+.intro:not(.native-scroll) .in-flight .sky-type,.intro:not(.native-scroll) .in-flight .cloud-bank{will-change:transform,opacity}
 @media(prefers-reduced-motion:no-preference){
   #projects{padding-top:0;scroll-margin-top:clamp(38px,4vw,82px)}
   .motion #projects .section-head{transform:none;opacity:1;transition:none}
+  /* Один диапазон прокрутки для всех слоёв. Браузер может менять
+     transform и opacity независимо от занятости основного потока. */
+  .native-scroll .hero-inner{animation-name:cover-out}
+  .native-scroll .sky-scene{animation-name:sky-in}
+  .native-scroll .sky-scene>img{animation-name:sky-pan}
+  .native-scroll .facade-photo{animation-name:facade-pan}
+  .native-scroll .sky-type{animation-name:word-flight}
+  .native-scroll .cloud-bank{animation-name:cloud-rise}
+  .native-scroll .whiteout{animation-name:to-paper}
+  .native-scroll :is(.hero-inner,.sky-scene,.sky-scene>img,.facade-photo,.sky-type,.cloud-bank,.whiteout){
+    animation-duration:auto;
+    animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.33333,0,.66667,1);
+    animation-timeline:scroll(root block);
+    animation-range:0px var(--travel);
+  }
+  .native-scroll :is(.sky-scene>img,.facade-photo,.sky-type){animation-timing-function:linear}
+}
+@keyframes cover-out{
+  0%,.8%{opacity:1;transform:translateY(0)}
+  20.5%,100%{opacity:0;transform:translateY(-8.5%)}
+}
+@keyframes sky-in{
+  0%,4.8%{opacity:0}
+  40.5%,100%{opacity:1}
+}
+@keyframes sky-pan{
+  0%,11%{transform:translateY(4.5%) scale(1.11)}
+  89%,100%{transform:translateY(-4.5%) scale(1.11)}
+}
+@keyframes facade-pan{
+  0%,11%{transform:translate(6.5%,21%)}
+  89%,100%{transform:translate(-6.5%,-21%)}
+}
+@keyframes word-flight{
+  0%{transform:translateY(var(--lift)) scale(.84);opacity:1}
+  74.6%{opacity:1;animation-timing-function:cubic-bezier(.33333,0,.66667,1)}
+  89.8%{opacity:0}
+  100%{transform:translateY(calc(-1 * var(--lift))) scale(1.08);opacity:0}
+}
+@keyframes cloud-rise{
+  0%,15%{transform:translateY(77.273%);opacity:0}
+  23%{opacity:0}
+  55%{opacity:1}
+  62%{transform:translateY(50%)}
+  99.7%,100%{transform:translateY(-23.106%);opacity:1}
+}
+@keyframes to-paper{
+  0%,86.2%{opacity:0}
+  99.3%,100%{opacity:1}
 }
 
 /* Портфолио и нижняя навигация */
